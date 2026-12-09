@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d12">
+<title>ARKHEIAN // Archivo restringido</title>
+<style>
+:root{--bg:#090d12;--panel:#101820;--line:#263541;--text:#d8e0e5;--muted:#84939d;--accent:#9bb8c7;--alert:#b86b67;}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#17232c 0%,var(--bg) 58%);color:var(--text);font:15px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;min-height:100vh;padding:28px 16px;}
+main{max-width:760px;margin:0 auto;border:1px solid var(--line);background:rgba(13,19,25,.94);box-shadow:0 20px 70px #0008;}
+header{padding:22px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:center;}
+.brand{letter-spacing:.28em;font-size:18px;font-weight:700}
+.status{color:var(--alert);border:1px solid #754744;padding:4px 8px;font-size:11px;letter-spacing:.12em}
+.content{padding:26px 24px}
+.kicker{color:var(--muted);font-size:11px;letter-spacing:.18em}
+h1{font-size:clamp(23px,5vw,34px);line-height:1.15;margin:10px 0 8px;font-weight:600}
+p{color:#aebbc3}
+.rule{height:1px;background:var(--line);margin:22px 0}
+.metadata{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0}
+.meta{border:1px solid var(--line);padding:12px;background:#0b1218}
+.meta span{display:block;color:var(--muted);font-size:10px;letter-spacing:.14em;margin-bottom:5px}
+.meta strong{font-size:13px;font-weight:500}
+button{background:#172630;color:var(--text);border:1px solid #536875;padding:12px 16px;font:inherit;letter-spacing:.08em;cursor:pointer;margin:6px 8px 6px 0}
+button:hover{background:#213642}
+.record{display:none;margin-top:18px;border:1px dashed #536875;padding:16px;background:#080d12;white-space:pre-wrap;overflow-wrap:anywhere;color:#c6d4dc;font-size:13px}
+.record.visible{display:block}
+.decoded{display:none;color:#e0d5bb;border-color:#776b4d}
+.decoded.visible{display:block}
+.warning{color:var(--alert);font-size:11px;letter-spacing:.08em;margin-top:20px}
+footer{padding:14px 24px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;letter-spacing:.12em;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:520px){header,.content{padding-left:17px;padding-right:17px}.metadata{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">ARKHEIAN</div>
+  <div class="status">ACCESO RESTRINGIDO</div>
+</header>
+<section class="content">
+  <div class="kicker">DIVISIÓN DE ARCHIVOS INTERNOS // REGISTRO 01</div>
+  <h1>Protocolo de traslado interuniversal</h1>
+  <p>Documento recuperado de un directorio interno. El contenido principal permanece cifrado.</p>
+  <div class="metadata">
+    <div class="meta"><span>CLASIFICACIÓN</span><strong>CONFIDENCIAL</strong></div>
+    <div class="meta"><span>ESTADO DEL ARCHIVO</span><strong>PARCIALMENTE RECUPERADO</strong></div>
+    <div class="meta"><span>CLAVE DE CIFRADO</span><strong>CÉSAR / +3</strong></div>
+    <div class="meta"><span>AUTORIZACIÓN</span><strong>NO VERIFICADA</strong></div>
+  </div>
+  <div class="rule"></div>
+  <button id="show">REVELAR REGISTRO CIFRADO</button>
+  <button id="decode" disabled>DESCIFRAR CONTENIDO</button>
+  <pre id="cipher" class="record">VHFXHVWUR GH DGROHVFHQWHV GH RWURV XQLYHUVRV.
+RULJHQ: XQLYHUVRV HAWHUQRV.
+GHVWLQR: DUNKHLDQ.
+REMHWLYR: FRQYHUWLU D ORV DGROHVFHQWHV VHFXHVWUDGRV HQ VXMHWRV HASHULPHQWDOHV FRQ FDSDFLGDGHV VREUHKXPDQDV.
+FRQVHQWLPLHQWR: LQHALVWHQWH.</pre>
+  <pre id="plain" class="record decoded">SECUESTRO DE ADOLESCENTES DE OTROS UNIVERSOS.
+ORIGEN: UNIVERSOS EXTERNOS.
+DESTINO: ARKHEIAN.
+OBJETIVO: CONVERTIR A LOS ADOLESCENTES SECUESTRADOS EN SUJETOS EXPERIMENTALES CON CAPACIDADES SOBREHUMANAS.
+CONSENTIMIENTO: INEXISTENTE.</pre>
+  <div class="warning">ADVERTENCIA: LA DISTRIBUCIÓN DE ESTE ARCHIVO NO ESTÁ AUTORIZADA.</div>
+</section>
+<footer><span>ARKHEIAN // SISTEMA DE ARCHIVO</span><span>FIN DE TRANSMISIÓN</span></footer>
+</main>
+<script>
+const show=document.getElementById('show');
+const decode=document.getElementById('decode');
+const cipher=document.getElementById('cipher');
+const plain=document.getElementById('plain');
+show.addEventListener('click',()=>{cipher.classList.add('visible');decode.disabled=false;show.textContent='REGISTRO RECUPERADO';});
+decode.addEventListener('click',()=>{plain.classList.toggle('visible');decode.textContent=plain.classList.contains('visible')?'OCULTAR DESCIFRADO':'DESCIFRAR CONTENIDO';});
+</script>
+</body>
+</html>
